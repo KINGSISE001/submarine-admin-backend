@@ -33,11 +33,10 @@ public class CompletedorderController {
     /**
      * 分页查询
      */
-    //@PreAuthorize("hasAnyAuthority('Completedorder.find')")
+    @PreAuthorize("hasAnyAuthority('Completedorder.find')")
     @GetMapping("/list/page")
     public XPage<Completedorder> findListByPage(CompletedOrderDto CompletedOrderDto, XPage<Void> xPage) {
         IPage<Completedorder> CompletedorderPage = CompletedorderService.findCompletedOrderList(CompletedOrderDto, XPage.toIPage(xPage));
-        log.info(JSON.toJSONString(XPage.fromIPage(CompletedorderPage)) );
         return XPage.fromIPage(CompletedorderPage);
     }
 

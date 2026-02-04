@@ -159,6 +159,7 @@
        and  wm_poi_name like concat('%',#{wmPoiName,jdbcType=VARCHAR},'%')
       </if>
       </where>
+    order by TimeMillis DESC
   </select>
 
   <select id="selectByAppPoiCode" resultMap="BaseResultMap" parameterType="Map" >

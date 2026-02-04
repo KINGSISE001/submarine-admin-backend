@@ -131,7 +131,7 @@ public class OrderController {
             if (!(user == null)) {
                 int id = user.getAutoOrders();
                 if (id == 0) {
-                    mt.orderConfirm(String.valueOf(completedorder.getOrderId()));
+                    //mt.orderConfirm(String.valueOf(completedorder.getOrderId()));
                 }
             }
             return MtResult.ok();
@@ -546,31 +546,6 @@ public class OrderController {
      * Pull order
      * produces = MediaType.APPLICATION_JSON_VALUE,@RequestBody String string,
      */
-    @ApiIgnore
-    @ApiOperation(value = "门店历史订单信息（废弃）", notes = "历史订单信息")
-    @GetMapping(value = "/PullOrders", params = {"appPoiCode", "page", "rows"})
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "page", value = " 当前页", paramType = "query", dataTypeClass = Integer.class, required = true),
-            @ApiImplicitParam(name = "rows", value = "每页显示条数", paramType = "query", dataTypeClass = Integer.class, required = true),
-            @ApiImplicitParam(name = "AppPoiCode", value = "门店ID", paramType = "query", dataTypeClass = String.class, required = true)
-    })
-    @ResponseBody
-    public EasyUIDataGridResult PullOrders(
-            @RequestParam(value = "appPoiCode", defaultValue = "") String appPoiCode,
-            @RequestParam(value = "page", defaultValue = "1") Integer page,
-            @RequestParam(value = "rows", defaultValue = "10") Integer rows
-    ) {
-        Completedorder completedorder = new Completedorder();
-        completedorder.setAppPoiCode(appPoiCode);
-        System.err.println("传入的ID" + completedorder.getOrderId());
-        return orderService.findOrderlistByPage(completedorder, page, rows);
-    }
-
-    /*
-     * 拉取订单信息
-     * Pull order
-     * produces = MediaType.APPLICATION_JSON_VALUE,@RequestBody String string,
-     */
     @ApiOperation(value = "拉取订单明细")
     @GetMapping(value = "/PullOrdersDetail")
     @ResponseBody
@@ -676,11 +651,11 @@ public class OrderController {
     @ApiOperation(value = "拉取订单日志及配送信息")
     @GetMapping(value = "/orderLogList")
     @ResponseBody
-    public Map<String, Object> orderLogList(@RequestParam(value = "orderId") Long orderId) {
-        Map<String, Object> maps = new LinkedHashMap<>();
-        maps.put("log_list", orderLogListService.findListByOrderId(String.valueOf(orderId)));
-        maps.put("order_delivery_personnel_info", tMtDeliveryPersonnelMapper.selectById(orderId));
-        return maps;
+    public EasyUIDataGridResult orderLogList(@RequestParam(value = "orderId") Long orderId) {
+        EasyUIDataGridResult easyUIDataGridResult = new EasyUIDataGridResult();
+        easyUIDataGridResult.setRows(orderLogListService.findListByOrderId(String.valueOf(orderId)));
+
+        return easyUIDataGridResult;
     }
 
     /**
