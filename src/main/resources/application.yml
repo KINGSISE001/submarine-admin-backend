@@ -7,7 +7,7 @@ spring:
   application:
     name: scaffold
   profiles:
-    active: dev
+    active: prod
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     timeZone: GMT+8
